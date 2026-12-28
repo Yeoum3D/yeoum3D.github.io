@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>YEOUM 3D 캐릭터 포트폴리오</title>
+<meta name="description" content="YEOUM, character and hard-surface modeler. Creatures, mechs, weapons and realistic characters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#070707;--panel:#141518;--raised:#1c1e22;--line:#3a3d44;--ink:#fff;--sub:#b4b7bd;--acc:#f04a0e;--acc2:#ff6a33;--font:Inter,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;--g:clamp(16px,2.8vw,40px)}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}img,video{display:block;max-width:100%}
+.w{max-width:1536px;margin:auto;padding-inline:var(--g)}
+h2{font-weight:500;font-size:clamp(23px,2vw,30px);line-height:1.15;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px}
+.go{display:inline-flex;align-items:center;gap:8px;font-size:20px;line-height:1.4;padding:8px 0 6px;border-bottom:1px solid}.go:hover{color:var(--acc)}
+.btn{background:var(--acc);color:var(--bg);font-size:16px;font-weight:500;line-height:1.3;padding:13px 24px}.btn:hover{background:var(--acc2)}.btn:focus-visible{outline-color:var(--ink)}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.5;flex:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{display:flex;align-items:center;gap:clamp(18px,3.4vw,52px);min-height:58px}
+.logo{display:flex;align-items:center;gap:15px}.logo svg{width:147px;height:22px;fill:currentColor}.logo::after{content:"";width:13px;height:13px;background:var(--acc)}
+.role{margin-right:auto;font-size:14px;letter-spacing:.24em}
+.top nav{display:flex;align-items:center;gap:inherit;font-size:18px}
+.top nav>a,.lang>button{padding:9px 0 5px;border-bottom:3px solid transparent;display:inline-flex;gap:7px;align-items:center;line-height:1.5;white-space:nowrap}
+.top nav>a:hover,.lang>button:hover{border-color:var(--ink)}.top nav>a[aria-current]{border-color:var(--acc)}
+.lang{position:relative}.lang>button svg{font-size:12px}.lang>button .globe{display:none}
+.lang ul{position:absolute;z-index:5;left:-16px;top:calc(100% + 6px);margin:0;padding:6px 0;list-style:none;background:var(--panel);border:1px solid var(--line);min-width:150px}
+.lang li button{display:flex;width:100%;min-height:44px;align-items:center;justify-content:space-between;padding:0 16px;font-size:16px}.lang li button:hover{background:var(--raised)}
+.lang li button:focus-visible{outline-offset:-2px}.lang [aria-checked=true]::after{content:"";width:9px;height:9px;background:var(--acc)}
+@media(max-width:1000px){.role{display:none}.logo{margin-right:auto}}
+@media(max-width:640px){.top{gap:12px}.logo{gap:10px}.logo svg{width:116px;height:18px}.logo::after{width:11px;height:11px}.top nav{font-size:16px;gap:clamp(8px,4vw,18px)}.top nav>a{min-height:44px}
+.lang>button{width:44px;height:44px;padding:0;border:0;justify-content:center}.lang>button svg{display:none}.lang>button .globe{display:block;font-size:22px}.lang>button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.lang ul{left:auto;right:-60px}}
+</style>
+<header class="w top"><h1 class="logo" aria-label="YEOUM"><svg viewBox="0 0 168 25" aria-hidden="true"><path d="M12.4 24.5V14.8L0.6 0.5H8.1L15.6 10.0H15.9L23.5 0.5H30.5L18.7 14.8V24.5ZM33.8 24.5V0.5H58.6V5.3H40.1V9.9H56.4V14.7H40.1V19.6H58.8V24.5ZM78.2 24.9Q73.4 24.9 69.9 23.5Q66.3 22.0 64.4 19.2Q62.5 16.4 62.5 12.5Q62.5 8.5 64.4 5.7Q66.3 3.0 69.9 1.5Q73.4 0.0 78.2 0.0Q83.0 0.0 86.5 1.5Q90.0 3.0 91.9 5.7Q93.8 8.5 93.8 12.5Q93.8 16.4 91.9 19.2Q90.0 22.0 86.5 23.5Q83.0 24.9 78.2 24.9ZM78.2 20.0Q80.2 20.0 81.9 19.6Q83.6 19.1 84.8 18.2Q86.0 17.3 86.7 15.9Q87.4 14.6 87.4 12.8V12.0Q87.4 10.3 86.7 9.0Q86.0 7.6 84.8 6.7Q83.6 5.8 81.9 5.4Q80.2 4.9 78.2 4.9Q76.2 4.9 74.5 5.4Q72.8 5.8 71.6 6.7Q70.3 7.6 69.7 9.0Q69.0 10.3 69.0 12.0V12.8Q69.0 14.6 69.7 15.9Q70.3 17.3 71.6 18.2Q72.8 19.1 74.5 19.6Q76.2 20.0 78.2 20.0ZM112.2 24.9Q107.5 24.9 104.5 23.5Q101.4 22.1 100.0 19.5Q98.5 16.9 98.5 13.3V0.5H104.7V13.0Q104.7 16.4 106.7 18.2Q108.6 20.0 112.2 20.0Q115.8 20.0 117.7 18.2Q119.6 16.4 119.6 13.0V0.5H125.9V13.3Q125.9 16.9 124.4 19.5Q122.9 22.1 119.9 23.5Q116.8 24.9 112.2 24.9ZM131.6 24.5V0.5H141.4L146.1 11.8Q146.4 12.4 146.8 13.4Q147.1 14.4 147.5 15.5Q147.9 16.5 148.2 17.4H148.4Q148.7 16.6 149.1 15.6Q149.5 14.6 149.9 13.6Q150.2 12.6 150.5 11.9L155.3 0.5H164.8V24.5H158.6V11.0Q158.6 10.3 158.6 9.5Q158.6 8.7 158.6 7.9Q158.7 7.1 158.7 6.5H158.4Q158.2 7.1 157.9 7.9Q157.6 8.7 157.3 9.6Q157.0 10.4 156.8 11.0L151.0 24.5H145.1L139.4 11.0Q139.0 10.2 138.7 9.3Q138.4 8.5 138.1 7.7Q137.9 7.0 137.7 6.5H137.5Q137.5 6.9 137.5 7.7Q137.5 8.4 137.5 9.3Q137.6 10.1 137.6 11.0V24.5Z"/></svg></h1>
+<span class="role">3D CHARACTER ARTIST</span>
+<nav><div class="lang" id="lang"><button id="langbtn" aria-haspopup="true" aria-expanded="false" aria-controls="langs"><svg class="i globe" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c5.500 5 5.500 11 0 16M10 2c-5.500 5-5.500 11 0 16"/></svg><span>Language</span><svg class="i" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"/></svg></button>
+<ul id="langs" role="menu" hidden><li role="none"><button role="menuitemradio" data-lang="ko" lang="ko">한국어</button></li><li role="none"><button role="menuitemradio" data-lang="en" lang="en">English</button></li></ul></div>
+<a href="#work" aria-current="true" data-t="work">Work</a><a href="#about" data-t="about">About</a></nav></header>
+
+<style>
+.hero{position:relative;height:clamp(440px,36.7vw,680px);background:var(--raised);overflow:hidden}
+.pic{position:absolute;inset:0}.pic img{width:100%;height:100%;object-fit:cover;object-position:42% 50%}
+@media(min-width:641px){.pic .shift{transform:translateX(var(--sx));-webkit-mask:linear-gradient(90deg,transparent,#000 18%);mask:linear-gradient(90deg,transparent,#000 18%)}}
+.pic.half img{position:absolute;right:0;width:72%;-webkit-mask:linear-gradient(90deg,transparent,#000 45%);mask:linear-gradient(90deg,transparent,#000 45%)}
+.pic.half::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--bg),transparent 62%);opacity:.72}
+.say{position:relative;height:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding-inline:max(calc((100vw - 1536px)/2 + 58px),calc(var(--g) * 1.45));padding-block:min(8.4vw,140px) 24px}
+.eye{display:flex;align-items:center;gap:26px;font-size:17px;line-height:1.4}.eye i{width:clamp(36px,4.8vw,74px);height:2px;background:var(--acc)}.eye span{letter-spacing:.02em}
+.say h2{font-weight:600;font-size:clamp(60px,8.8vw,140px);line-height:1;letter-spacing:-.05em;margin:12px 0 .2em -.04em}
+.meta{color:#dcdde0;font-size:18px}.meta i{font-style:normal;margin-inline:14px}
+.say .go{margin-top:20px}.arr{display:flex;gap:8px;margin:auto 0 0 -13px}.arr button{width:64px;height:64px;font-size:38px;display:grid;place-items:center}.arr button:hover{color:var(--acc)}
+@media(max-width:1000px){.eye{gap:14px;font-size:14px}.meta{font-size:16px}.meta i{margin-inline:8px}.pic img{object-position:36% 50%}}
+@media(max-width:640px){.hero{height:auto}.pic{position:relative;height:100vw}.pic img{object-position:var(--fx,64%) 50%}.pic.half img{width:100%;-webkit-mask:none;mask:none;object-position:60% 50%}.pic.half::after{display:none}.say{height:auto;padding:24px var(--g) 8px;background:var(--bg)}.eye{gap:14px;font-size:15px}.say{padding-bottom:10px}.arr{position:absolute;right:calc(var(--g) - 10px);bottom:5px;margin:0;gap:4px}.arr button{width:52px;height:52px;font-size:32px}}
+</style>
+<section class="hero" id="hero" aria-roledescription="carousel"><div class="pic" id="pic"></div>
+<div class="say"><p class="eye"><i></i><span data-t="featured">Project</span></p><div id="feat" aria-live="polite"></div>
+<div class="arr"><button id="prev"><svg class="i" viewBox="0 0 20 20"><path d="M19 10H2M7.500 4.500 2 10l5.500 5.500"/></svg></button><button id="next"><svg class="i" viewBox="0 0 20 20"><path d="M1 10h17M12.500 4.500 18 10l-5.500 5.500"/></svg></button></div></div></section>
+
+<style>
+.work{padding-top:clamp(28px,2.4vw,38px)}
+.shelf{position:relative;margin-top:22px;container-type:inline-size}
+.side{position:absolute;z-index:2;top:calc((100cqw - 20px) * .0892);margin-top:-30px;width:60px;height:60px;font-size:30px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}
+.side:hover{background:var(--acc)}#pprev{left:calc(var(--g) * -1 + 6px)}#pnext{right:calc(var(--g) * -1 + 6px)}.side[hidden]{display:none}
+.pages{display:flex;align-items:flex-start;gap:10px;overflow-x:auto;overflow-y:hidden;transition:height .3s ease;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}.pages::-webkit-scrollbar{display:none}
+.cards{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 10px;align-content:start}.card:focus-visible{outline-offset:-2px}
+.card{display:block;font-size:17px;line-height:1.5}.card img{width:100%;aspect-ratio:486/260;object-fit:cover;margin-bottom:8px}
+.card span{display:flex;justify-content:space-between;align-items:center;padding-inline:4px}.card svg{visibility:hidden}
+.card:hover{color:var(--acc)}.card:hover svg{visibility:visible}.card:hover img{outline:2px solid var(--acc);outline-offset:-2px}
+@media(min-width:641px){.cards.duo{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}.side{top:calc((100cqw - 10px) * .2);width:48px;height:48px;margin-top:-24px;font-size:26px}.card{font-size:16px}.card img{aspect-ratio:1.25}}
+.sec{padding-top:clamp(64px,7vw,104px)}
+.screen{margin-top:22px;aspect-ratio:16/9;background:#000}.screen>*{width:100%;height:100%;object-fit:cover}
+.reels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:10px}
+.reels[hidden]{display:none!important}.reels button{text-align:left;font-size:16px;line-height:1.4;color:var(--sub)}.reels img{width:100%;aspect-ratio:16/9;object-fit:cover;margin-bottom:8px;opacity:.6}
+.reels button:hover,.reels [aria-pressed=true]{color:var(--ink)}.reels button:hover img{opacity:1}.reels [aria-pressed=true] img{opacity:1;outline:3px solid var(--acc);outline-offset:-3px}
+@media(max-width:640px){.reels{display:flex;overflow-x:auto;scroll-snap-type:x proximity;margin-inline:calc(var(--g) * -1);padding-inline:var(--g);scroll-padding-inline:var(--g);scrollbar-width:none}.reels button{flex:0 0 44%;scroll-snap-align:start}}
+</style>
+<main><section class="w work" id="work"><h2 data-t="selected">Work</h2><div class="shelf"><button class="side" id="pprev" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H2M7.500 4.500 2 10l5.500 5.500"/></svg></button><div class="pages" id="cards"></div><button class="side" id="pnext" hidden><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h17M12.500 4.500 18 10l-5.500 5.500"/></svg></button></div></section>
+<section class="w sec" id="reel"><h2 data-t="reel">Reel</h2><div class="screen" id="screen"></div><div class="reels" id="reels" role="group"></div></section>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(24px,2.8vw,40px)}
+.bio{margin-top:20px;max-width:34em}.two h3{font-weight:500;font-size:20px;margin-bottom:10px}.two .go,.two .btn{margin-top:22px}
+.rows>div{display:grid;grid-template-columns:8em minmax(0,1fr);gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:16px}.rows dt{color:var(--sub)}.tools{display:flex;flex-wrap:wrap;gap:12px 14px}.tools img{width:28px;height:28px}.case .tools{gap:8px 14px;padding:0;min-height:26px;align-items:center}.case .tools img{width:24px;height:24px}
+@media(max-width:640px){.tools{gap:12px}.case .tools{gap:8px 9px}.two{grid-template-columns:minmax(0,1fr);gap:28px}.rows>div{grid-template-columns:7em minmax(0,1fr)}}
+</style>
+<section class="w sec" id="about"><div class="two"><div><h2 data-t="about">About</h2><p class="bio" data-t="bio"></p>
+<div class="mail" id="contact"><h3 data-t="cta"></h3><a id="mail"></a><button class="btn" id="copy" data-t="copy"></button></div></div>
+<div><h3 data-t="studio"></h3><dl class="rows" id="hire"></dl></div></div></section></main>
+
+<style>
+.contact{padding-block:clamp(40px,4vw,64px) 32px}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:32px}.mail h3{width:100%;margin:0}.mail a{font-size:22px;line-height:1.3;overflow-wrap:anywhere}.mail a:hover{color:var(--acc)}.two .mail .btn{margin:0;font-size:15px;padding:10px 16px}@media(max-width:640px){.mail{gap:10px 12px}.mail a{font-size:19px}.two .mail .btn{min-height:44px}}
+.foot{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:18px;color:var(--sub);font-size:15px}.foot>span,#links{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px}
+#links a,#up{display:inline-flex;align-items:center;gap:7px;min-height:32px}#links a:hover,#up:hover{color:var(--acc)}#up{margin-left:auto}@media(max-width:640px){#links a,#up{min-height:44px}}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;font-size:15px;visibility:hidden;z-index:9}#toast.on{visibility:visible}
+dialog{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--bg);color:var(--ink)}dialog::backdrop{background:var(--bg)}
+.bar{position:sticky;top:0;z-index:2;background:var(--bg)}.bar>div{display:flex;gap:8px;align-items:center;min-height:58px}.bar button{min-height:44px;font-size:17px}.bar button:hover{color:var(--acc)}.bar .nav{width:48px;height:48px;font-size:30px;display:grid;place-items:center}.bar .nav:first-child{margin-left:-9px}.bar .nav:last-child{margin-right:-15px}.bar button:last-child{margin-left:auto}
+.shot{height:clamp(300px,42vw,680px);touch-action:pan-y}.shot>*{width:100%;height:100%;object-fit:cover}@media(max-width:640px){.shot img{object-position:var(--fx,50%) 50%}}
+.case{padding-block:clamp(28px,3vw,44px) 72px}.case h2{font-weight:600;font-size:clamp(38px,5vw,72px);line-height:1.05;letter-spacing:-.04em;margin-bottom:18px}.case p{color:var(--sub);max-width:34em}
+.gal{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px}.gal button{display:block;cursor:zoom-in}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--panel)}.gal button:hover img{outline:3px solid var(--acc);outline-offset:-3px}
+.slot{aspect-ratio:16/9;background:var(--panel);border:1px dashed var(--line);display:grid;place-items:center;color:var(--sub);font-size:15px}
+.clips{display:grid;gap:10px;padding-top:clamp(28px,3vw,44px)}.clips video{width:100%;aspect-ratio:16/9;object-fit:contain;background:#000}.end{height:72px}
+@media(max-width:640px){.gal{grid-template-columns:minmax(0,1fr)}.case{padding-bottom:44px}.clips{padding-top:10px}.shot.full{height:auto;aspect-ratio:var(--pr)}.shot.full img{object-position:var(--pf) 50%}}
+#zoom{background:rgb(7 7 7/.96)}#zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:64px clamp(12px,6vw,96px) 32px;cursor:zoom-out}
+#zoom button{position:absolute;z-index:1;width:56px;height:56px;font-size:28px;display:grid;place-items:center;background:var(--ink);color:var(--bg)}#zoom button:hover{background:var(--acc)}#zoom button[hidden]{display:none}
+#zx{top:0;right:0}#zp{left:0;top:calc(50% - 28px)}#zn{right:0;top:calc(50% - 28px)}
+@media(max-width:640px){#zp,#zn{top:auto;bottom:0}#zoom img{padding:64px 0}}
+/* 휴대폰 글자·아이콘 크기 */
+@media(max-width:640px){body{font-size:15px}h2{font-size:20px}.pic{height:78vw}
+.logo svg{width:104px;height:16px}.logo::after{width:10px;height:10px}.top nav{font-size:15px}.lang>button .globe{font-size:18px}.lang li button{font-size:15px}
+.say{padding-top:20px}.eye{font-size:13px}.eye i{width:28px}.say h2{font-size:48px;margin-top:8px}.meta{font-size:14px}.go{font-size:17px}.say .go{margin-top:14px;padding-block:9px 7px}.arr{bottom:8px}.arr button{width:48px;height:48px;font-size:22px}
+.card{font-size:14px}.side{font-size:19px}.two h3{font-size:17px}.bio{margin-top:14px}.rows>div{font-size:14px;padding-block:11px}.tools img{width:20px;height:20px}.case .tools img{width:18px;height:18px}#links img{width:16px;height:16px}
+.mail a{font-size:17px}.two .mail .btn{font-size:14px}.foot,#toast,.slot{font-size:13px}.case h2{font-size:32px;margin-bottom:12px}.bar .nav{font-size:20px}#zoom button{font-size:20px}}
+</style>
+<footer class="w contact">
+<div class="foot"><span id="links"></span><button id="up"><span data-t="totop">Back to top</span><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 18V3M4 9l6-6 6 6"/></svg></button></div></footer>
+<div id="toast" role="status"></div><dialog id="dlg"></dialog>
+<dialog id="zoom"><button id="zx"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button><button id="zp"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H2M7.500 4.500 2 10l5.500 5.500"/></svg></button><img id="zi" alt=""><button id="zn"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h17M12.500 4.500 18 10l-5.500 5.500"/></svg></button></dialog>
+
+<script src="works.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const UP='<svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M7 4h9v9"/></svg>';
+const TXT={
+ko:{work:'작품',about:'소개',featured:'프로젝트',view:'프로젝트 보기',prev:'이전',next:'다음',pprev:'이전 작품 목록',pnext:'다음 작품 목록',close:'닫기',selected:'작품',reel:'쇼릴',
+ bio:'크리처, 메카닉, 무기, 사실적인 인물까지 폭넓게 만드는 3D 모델러입니다. 모델링부터 텍스처, 최종 렌더까지 직접 작업합니다. 게임과 영상 프로젝트에서 함께할 팀을 찾고 있습니다.',studio:'게임·영상 스튜디오',tbd:'입력 예정',
+ hire:[['희망 직무','캐릭터·하드서페이스 모델러'],['사용 툴',SITE.tools],['근무 형태','상관없음']],
+ cta:'연락처',totop:'맨 위로',copy:'주소 복사',copied:'이메일 주소를 복사했습니다',fail:'복사하지 못했습니다',link:'링크 입력 예정',
+ zoom:'크게 보기',slotimg:'이미지',slotvid:'영상',type:'형식',engine:'렌더러',tools:'툴'},
+en:{work:'Work',about:'About',featured:'Project',view:'View project',prev:'Previous',next:'Next',pprev:'Previous works',pnext:'More works',close:'Close',selected:'Work',reel:'Reel',
+ bio:'I am a 3D modeler working across creatures, mechs, weapons and realistic characters. I handle everything myself, from modeling and texturing to the final render. I am looking for a team to join on game and film projects.',studio:'Game and film studios',tbd:'To be added',
+ hire:[['Position','Character and hard-surface modeler'],['Tools',SITE.tools],['Work type','Open to any']],
+ cta:'Contact',totop:'Back to top',copy:'Copy address',copied:'Email address copied',fail:'Could not copy',link:'link to be added',
+ zoom:'view larger',slotimg:'Image',slotvid:'Video',type:'Type',engine:'Renderer',tools:'Tools'}};
+let lang='en',at=0;
+try{const s=localStorage.getItem('yeoum-language');if(TXT[s])lang=s}catch{}
+const t=k=>TXT[lang][k],L=o=>o[lang]??o.ko;
+const rows=a=>a.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${Array.isArray(v)?`<span class="tools">${v.map(x=>`<img src="${esc(x.icon)}" alt="${esc(x.name)}" title="${esc(x.name)}" width="28" height="28">`).join('')}</span>`:esc(v||t('tbd'))}</dd></div>`).join('');
+
+function hero(){const w=WORKS[at];
+  $('pic').className='pic'+(w.hero?'':' half');$('pic').style.background=w.bg;$('pic').innerHTML=`<picture>${w.heroWide?`<source media="(min-width:641px)" srcset="${esc(w.heroWide)}">`:''}<img ${w.heroShift?'class="shift"':''} style="--fx:${esc(w.heroFocus||'64%')};--sx:${esc(w.heroShift||0)}" src="${esc(w.hero||w.image)}" alt="${esc(w.title)}"></picture>`;
+  $('feat').innerHTML=`<h2>${esc(w.title)}</h2><p class="meta">${esc(L(w.type))}${w.engine?`<i>/</i>${esc(w.engine)}`:''}</p><a class="go" href="#work-${esc(w.id)}">${t('view')}${UP}</a>`}
+const step=d=>{at=(at+d+WORKS.length)%WORKS.length;hero()};$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+
+// 작품이 6개를 넘으면 6개씩 좌우로 넘긴다
+const PER=6,box=$('cards');
+const cur=()=>Math.round(box.scrollLeft/(box.clientWidth+10));
+const fit=()=>{const p=box.children[Math.min(cur(),box.children.length-1)];if(p)box.style.height=p.offsetHeight+'px'};
+const pageNow=()=>{fit();const n=box.children.length,c=cur(),L0=$('pprev'),R0=$('pnext'),f=document.activeElement;L0.hidden=c<=0;R0.hidden=c>=n-1;if(f===L0&&L0.hidden)R0.focus({preventScroll:true});if(f===R0&&R0.hidden)L0.focus({preventScroll:true})};
+const turn=d=>box.scrollTo({left:Math.max(0,Math.min(box.children.length-1,cur()+d))*(box.clientWidth+10),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'});
+const ro=new ResizeObserver(fit);ro.observe(box.parentNode);document.fonts?.ready.then(fit);
+$('pprev').onclick=()=>turn(-1);$('pnext').onclick=()=>turn(1);box.addEventListener('scroll',pageNow,{passive:true});
+$('work').addEventListener('keydown',e=>{if(e.key==='ArrowRight')turn(1);else if(e.key==='ArrowLeft')turn(-1);else return;e.preventDefault()});
+
+function render(){document.documentElement.lang=lang;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=t(e.dataset.t);
+  for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-checked',b.dataset.lang===lang);
+  $('prev').setAttribute('aria-label',t('prev'));$('next').setAttribute('aria-label',t('next'));hero();
+  const keep=$('cards').scrollLeft,sets=[];for(let i=0;i<WORKS.length;i+=PER)sets.push(WORKS.slice(i,i+PER));
+  $('cards').innerHTML=sets.map(s=>`<div class="cards${WORKS.length===4||WORKS.length===2?' duo':''}">`+s.map(w=>`<a class="card" href="#work-${esc(w.id)}"><img src="${esc(w.image)}" alt=""><span>${esc(w.title)}${UP}</span></a>`).join('')+'</div>').join('');
+  $('pprev').setAttribute('aria-label',t('pprev'));$('pnext').setAttribute('aria-label',t('pnext'));$('cards').scrollTo({left:keep,behavior:'instant'});pageNow();
+  $('hire').innerHTML=rows(t('hire'));
+  $('links').innerHTML=Object.entries(SITE.links).map(([k,v])=>v?`<a href="${esc(v)}" target="_blank" rel="noopener">${k==='ArtStation'?'<img src="icons/artstation.png" alt="" width="18" height="18">':''}${esc(k)}</a>`:`<span>${esc(k)} ${t('link')}</span>`).join('');
+  route()}
+
+// 언어 메뉴
+const menu=o=>{$('langs').hidden=!o;$('langbtn').setAttribute('aria-expanded',o)};
+$('langbtn').onclick=()=>{menu($('langs').hidden);if(!$('langs').hidden)document.querySelector(`[data-lang=${lang}]`).focus()};
+$('langs').onclick=e=>{const b=e.target.closest('[data-lang]');if(!b)return;lang=b.dataset.lang;try{localStorage.setItem('yeoum-language',lang)}catch{}menu(false);$('langbtn').focus();render()};
+$('lang').onkeydown=e=>{if(e.key==='Escape'){menu(false);$('langbtn').focus()}if(/^Arrow(Up|Down)$/.test(e.key)&&!$('langs').hidden){e.preventDefault();const b=[...document.querySelectorAll('[data-lang]')];b[(b.indexOf(document.activeElement)+1)%b.length].focus()}};
+document.addEventListener('pointerdown',e=>{if(!$('lang').contains(e.target))menu(false)});
+
+// 작품 상세
+const dlg=$('dlg');let back=0,shots=[],zi=0;
+const clipIO=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion:reduce)').matches)e.target.play().catch(()=>{});else e.target.pause()},{threshold:.35});
+// 이미지 크게 보기
+const zoom=$('zoom');
+const show=i=>{zi=(i+shots.length)%shots.length;$('zi').src=shots[zi];$('zi').alt=`${zi+1} / ${shots.length}`;$('zp').hidden=$('zn').hidden=shots.length<2;if(!zoom.open){for(const[b,k]of[['zx','close'],['zp','prev'],['zn','next']])$(b).setAttribute('aria-label',t(k));zoom.setAttribute('aria-label',t('zoom'));zoom.showModal()}};
+$('zp').onclick=()=>show(zi-1);$('zn').onclick=()=>show(zi+1);$('zx').onclick=$('zi').onclick=()=>zoom.close();
+zoom.onkeydown=e=>{if(e.key==='ArrowLeft')show(zi-1);if(e.key==='ArrowRight')show(zi+1)};
+zoom.onclose=()=>{$('zi').removeAttribute('src');dlg.querySelector(`[data-zoom="${zi}"]`)?.focus({preventScroll:true})};
+function open(w){const n=WORKS.indexOf(w),k=WORKS.length;dlg.setAttribute('aria-label',w.title);
+  dlg.innerHTML=`<div class="bar"><div class="w"><button data-go="${(n+k-1)%k}" class="nav" aria-label="${t('prev')}" title="${t('prev')}"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M19 10H2M7.500 4.500 2 10l5.500 5.500"/></svg></button><button data-go="${(n+1)%k}" class="nav" aria-label="${t('next')}" title="${t('next')}"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="M1 10h17M12.500 4.500 18 10l-5.500 5.500"/></svg></button><button data-close class="nav" aria-label="${t('close')}" title="${t('close')}"><svg class="i" viewBox="0 0 20 20" aria-hidden="true"><path d="m4 4 12 12M16 4 4 16"/></svg></button></div></div>
+  <div class="shot${w.phoneRatio?' full':''}" style="background:${esc(w.bg)};--pr:${esc(w.phoneRatio||'')};--pf:${esc(w.phoneFocus||'50%')}">${w.video?`<video src="${esc(w.video)}" poster="${esc(w.image)}" muted loop autoplay playsinline></video>`:`<img style="--fx:${esc(w.heroFocus||'50%')}" src="${esc(w.hero||w.image)}" alt="${esc(w.title)}">`}</div>
+  <div class="w case two"><div><h2>${esc(w.title)}</h2><p>${esc(L(w.note))}</p></div><dl class="rows">${rows([[t('type'),L(w.type)],[t('engine'),w.engine],...Object.entries(w.spec).map(([a,b])=>[t(a)||a,Array.isArray(b)?b.map(n=>SITE.tools.find(x=>x.name===n)).filter(Boolean):b])])}</dl></div>
+  ${w.gallery.length?`<div class="w"><div class="gal" style="--n:${Math.min(4,Math.max(2,Math.ceil(w.gallery.length/2)))}">${w.gallery.map((g,i)=>g?`<button data-zoom="${w.gallery.slice(0,i).filter(Boolean).length}" aria-label="${esc(w.title)} ${i+1}, ${t('zoom')}"><img src="${esc(g)}" alt="" loading="lazy"></button>`:`<div class="slot">${t('slotimg')} ${i+1}</div>`).join('')}</div></div>`:''}
+  ${w.clips?.length?`<div class="w clips">${w.clips.map((c,i)=>c.video?`<video src="${esc(c.video)}" poster="${esc(c.image||'')}" controls muted loop playsinline preload="metadata" aria-label="${esc(w.title)}"></video>`:`<div class="slot">${t('slotvid')} ${i+1}</div>`).join('')}</div>`:''}<div class="end"></div>`;
+  shots=w.gallery.filter(Boolean);clipIO.disconnect();[...dlg.querySelectorAll('.clips video')].forEach((c,i)=>{c.defaultPlaybackRate=c.playbackRate=(w.clips||[]).filter(x=>x.video)[i].speed||1;clipIO.observe(c)});
+  const v=dlg.querySelector('.shot video');if(v){let x0,t0;const s=v.parentNode;s.onpointerdown=e=>{v.pause();x0=e.clientX;t0=v.currentTime;s.setPointerCapture(e.pointerId)};s.onpointermove=e=>{if(x0!=null&&v.duration)v.currentTime=(((t0+(e.clientX-x0)/s.clientWidth*v.duration)%v.duration)+v.duration)%v.duration};s.onpointerup=s.onpointercancel=()=>x0=null}
+  if(!dlg.open){back=scrollY;dlg.showModal()}dlg.scrollTop=0;document.documentElement.style.overflowY='hidden'}
+dlg.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.zoom)show(+b.dataset.zoom);else if('close' in b.dataset)dlg.close();else location.hash='work-'+WORKS[b.dataset.go].id};
+dlg.onclose=()=>{document.documentElement.style.overflowY='';dlg.innerHTML='';if(location.hash.startsWith('#work-')){location.hash='work';scrollTo({top:back,behavior:'instant'})}};
+const route=()=>{if(zoom.open)zoom.close();const w=WORKS.find(w=>'#work-'+w.id===location.hash);if(w)open(w);else if(dlg.open)dlg.close()};
+addEventListener('hashchange',route);
+
+// 현재 위치 표시, 연락처
+const links=[...document.querySelectorAll('.top nav>a')];
+const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)for(const a of links)a.hash==='#'+e.target.id?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')},{rootMargin:'-45% 0px -50%'});
+for(const i of['work','about'])io.observe($(i));
+// 쇼릴: 썸네일을 고르면 위 화면이 바뀐다. 영상은 보일 때만 소리 없이 재생한다
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let inView=false;
+const roll=()=>{const v=$('screen').querySelector('video');if(v){if(inView&&!calm)v.play().catch(()=>{});else v.pause()}};
+const reel=i=>{const x=SITE.reels[i];$('screen').innerHTML=x.video?`<video src="${esc(x.video)}" poster="${esc(x.image)}" controls muted loop playsinline preload="metadata" aria-label="${esc(x.title)}"></video>`:`<img src="${esc(x.image)}" alt="${esc(x.title)}">`;[...$('reels').children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));roll()};
+$('reels').innerHTML=SITE.reels.map(x=>`<button><img src="${esc(x.image)}" alt="" loading="lazy">${esc(x.title)}</button>`).join('');
+$('reels').hidden=SITE.reels.length<2;
+$('reels').onclick=e=>{const b=e.target.closest('button');if(b)reel([...$('reels').children].indexOf(b))};
+const vo=new IntersectionObserver(([e])=>{inView=e.isIntersecting;roll()},{threshold:.35});vo.observe($('screen'));reel(0);
+$('mail').textContent=SITE.email;$('mail').href='mailto:'+SITE.email;
+let tm;const toast=m=>{$('toast').textContent=m;$('toast').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('toast').classList.remove('on'),2200)};
+const copy=(x,m)=>navigator.clipboard.writeText(x).then(()=>toast(t(m)),()=>toast(t('fail')));
+$('up').onclick=()=>scrollTo({top:0,behavior:calm?'instant':'smooth'});
+$('copy').onclick=()=>copy(SITE.email,'copied');
+render();
+}
+</script></body></html>
